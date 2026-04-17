@@ -1,0 +1,5 @@
+{
+  "title": "Mobile",
+  "defaultOpen": false,
+  "pages": ["setup", "pre-recorded", "streaming", "sdk-reference"]
+}

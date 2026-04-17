@@ -1,122 +1,69 @@
 @import "tailwindcss";
-@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/black.css";
 @import "fumadocs-ui/css/preset.css";
 
-/* Custom Hackmamba styling */
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-libre-baskerville), Georgia, serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+}
+
 :root {
-  /* Primary brand colors - Purple/Violet theme */
-  --primary-purple: #8b5cf6;
-  --primary-purple-dark: #7c3aed;
-  --accent-blue: #3b82f6;
-  --secondary-indigo: #6366f1;
-
-  /* Fumadocs sidebar variables */
   --fd-sidebar-width: 280px;
-  --fd-sidebar-offset: -280px;
 }
 
-/* Custom navigation styling */
-[data-theme="light"] {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e2e8f0;
-  --accent: var(--primary-purple);
-  --accent-foreground: #ffffff;
+/*
+ * Mobile (<768px): Fumadocs keeps `style="padding-inline-start:var(--fd-sidebar-width)"`
+ * on #nd-docs-layout while the desktop sidebar is `max-md:hidden`, which reserves
+ * ~280px of empty space. Zero the variable here so the inline padding resolves to 0
+ * (no !important). Descendants (e.g. #nd-tocnav inset) inherit the same value.
+ */
+@media (max-width: 767px) {
+  #nd-docs-layout {
+    --fd-sidebar-width: 0px;
+  }
 }
 
-[data-theme="dark"] {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --border: #334155;
-  --accent: var(--primary-purple);
-  --accent-foreground: #0f172a;
+/*
+ * Sidebar header row (fumadocs: SidebarHeader > div.flex) + collapse control.
+ * Persisted from browser preview: center main-axis, align to start on cross-axis,
+ * full-height row, full-height collapse trigger.
+ */
+#nd-sidebar > div:first-child > div.flex:first-child {
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
 }
 
-/* Card styling enhancements */
-.card {
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  transition: all 0.2s ease;
+#nd-sidebar button[aria-label="Collapse Sidebar"] {
+  height: 100%;
+  margin-bottom: 0; /* override fumadocs mb-auto so h-full can fill the row */
 }
 
-.card:hover {
-  border-color: var(--primary-purple);
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+/* Docs sidebar header row (fumadocs: SidebarHeader > div.flex).
+   justify-center, items-start, h-full on the row; h-full on collapse trigger. */
+#nd-sidebar .flex.flex-col.gap-3.p-4.pb-2 > div.flex:first-child {
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
 }
 
-/* Navigation enhancements */
-.nav-link {
-  color: var(--muted-foreground);
-  transition: color 0.2s ease;
+#nd-sidebar button[aria-label="Collapse Sidebar"] {
+  height: 100%;
+  margin-block: 0;
 }
 
-/* Remove hover effects from navigation links */
-.nav-link:hover {
-  color: var(--muted-foreground);
-}
-
-/* Remove hover effects from top navigation anchors */
-nav a:hover,
-nav a:focus,
-nav a:active {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* Remove hover effects from header navigation */
-header a:hover,
-header a:focus,
-header a:active {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* Remove hover effects from Fumadocs top navigation links */
-[data-nav] a:hover,
-[data-nav] a:focus,
-[data-nav] a:active {
-  color: inherit;
-  text-decoration: none;
-  background-color: transparent;
-}
-
-/* Remove hover effects from navigation link buttons */
-[data-nav] button:hover,
-[data-nav] button:focus,
-[data-nav] button:active {
-  background-color: transparent;
-  color: inherit;
-}
-
-/* Logo styling */
-.logo {
-  color: var(--primary-purple);
-}
-
-/* Section dividers */
-.section-divider {
-  border-top: 1px solid var(--border);
-  margin: 3rem 0;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--muted);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--primary-purple);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-purple-dark);
+/*
+ * Sidebar section labels (Fumadocs SidebarSeparator — meta.json ---Section--- rows).
+ * Nav links use flex-row; separators are p.inline-flex + mb-1.5 only.
+ */
+#nd-sidebar p[class~="inline-flex"][class~="mb-1.5"],
+#nd-sidebar-mobile p[class~="inline-flex"][class~="mb-1.5"] {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  /* text-transform: uppercase; */
+  color: color-mix(in oklab, var(--color-fd-primary) 92%, transparent);
 }
